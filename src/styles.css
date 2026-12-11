@@ -370,6 +370,7 @@ textarea.texto { min-height: 180px; resize: vertical; line-height: 1.6; }
 .tela-login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
 .caixa-login { width: 100%; max-width: 420px; padding: 28px 26px; }
 .caixa-login h1 { font-size: 1.6rem; }
+.caixa-erro { max-width: 520px; border-left: 6px solid var(--vermelha); }
 
 .sinc { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--tinta-3); }
 .sinc::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }

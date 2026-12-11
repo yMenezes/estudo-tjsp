@@ -12,9 +12,26 @@ import { Redacao, RedacaoTema } from './pages/Redacao';
 import { Prova } from './pages/Prova';
 import { Conta, Mais } from './pages/Conta';
 import { Login, NovaSenha } from './pages/Login';
+import { ERRO_CONFIG } from './lib/supabase';
+
+function ErroConfiguracao({ mensagem }: { mensagem: string }) {
+  return (
+    <main className="tela-login">
+      <div className="folha caixa-login caixa-erro">
+        <p className="marca" style={{ marginBottom: 18 }}><span className="marca-selo" aria-hidden="true" /> Estudo TJSP</p>
+        <h1>O app não está configurado direito</h1>
+        <p>{mensagem}</p>
+        <p className="pequeno muted">
+          Corrija as variáveis na Vercel (Settings &gt; Environment Variables) e faça um novo deploy. Nada foi salvo nem perdido.
+        </p>
+      </div>
+    </main>
+  );
+}
 
 function Portao() {
   const { modo, email, pronto, recuperandoSenha } = useStore();
+  if (ERRO_CONFIG) return <ErroConfiguracao mensagem={ERRO_CONFIG} />;
   if (modo === 'nuvem' && email === undefined) return <p className="tela-login muted">Carregando…</p>;
   if (recuperandoSenha) return <NovaSenha />;
   if (modo === 'nuvem' && email === null) return <Login />;

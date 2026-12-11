@@ -27,17 +27,22 @@ Tudo o que ela marca (status dos tópicos, respostas, flashcards, anotações, r
 2. Em **SQL Editor**, cole o conteúdo de [`supabase/schema.sql`](supabase/schema.sql) e rode. Isso cria a tabela `user_data` com RLS (cada usuário só enxerga os próprios dados).
 3. Em **Authentication → Users → Add user → Create new user**, crie o usuário da sua mãe (e-mail e senha). Marque *Auto Confirm User*.
 4. Em **Authentication → Sign In / Providers → Email**, desligue **Allow new users to sign up**, para ninguém mais criar conta no app.
-5. Em **Project Settings → API**, copie a **Project URL** e a chave **anon public**.
+5. Copie dois valores (o botão **Connect**, no topo do projeto, mostra os dois):
+   - **Project URL**: algo como `https://abcdefgh.supabase.co`. Também fica em **Settings → Data API**.
+   - **Publishable key**: começa com `sb_publishable_`. Fica em **Settings → API Keys**. Em projeto antigo, serve também a chave **anon** (começa com `eyJ`).
+
+   > ⚠️ **Nunca** use a **Secret key** (`sb_secret_...`) nem a `service_role`. Elas ignoram a segurança do banco, e tudo o que vai em variável `VITE_` fica visível para qualquer pessoa que abrir o site. O build deste projeto se recusa a publicar se encontrar uma delas.
 
 ### 2. Vercel
 
 1. Suba este projeto para um repositório no GitHub.
 2. Na Vercel, **Add New → Project** e importe o repositório. O preset **Vite** é detectado sozinho (build `npm run build`, saída `dist`).
 3. Em **Environment Variables**, cadastre:
-   - `VITE_SUPABASE_URL` = Project URL
-   - `VITE_SUPABASE_ANON_KEY` = chave anon public
+   - `VITE_SUPABASE_URL` = a Project URL (`https://...supabase.co`)
+   - `VITE_SUPABASE_ANON_KEY` = a Publishable key (`sb_publishable_...`)
    - (opcional) `VITE_PERMITIR_CADASTRO` = `true` só se quiser mostrar o botão "Criar conta" na tela de login.
-4. Faça o deploy.
+4. Faça o deploy. Se alguma variável estiver errada ou faltando, o build para e o log da Vercel diz qual é e como corrigir.
+5. Mudou alguma variável depois? Ela só vale num **novo deploy**: em **Deployments**, clique nos três pontos do último e escolha **Redeploy**.
 
 ### 3. Ajuste final no Supabase
 
@@ -85,4 +90,3 @@ Para corrigir ou acrescentar uma questão, edite o arquivo da matéria em `src/d
 - **Atualidades**: montado a partir de resumos mensais de notícias de 2026. Confira os fatos mais recentes perto da prova.
 - **Leis** (Lei 10.261/68, LC 1.111/2010, Resoluções 850/2021 e 963/2025): os resumos seguem o texto vigente consultado em dezembro de 2026. Se sair alteração, o link oficial de cada tópico leva ao texto atualizado.
 - As questões são **originais, no estilo da banca**, e não cópias das provas.
-# estudo-tjsp
